@@ -32,10 +32,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Android project
+      - name: Verify Android Manifest
         run: |
-          unzip -o KAVIAN_SmartComplex_Android_Project.zip -d android_project
-          cp -a android_project/. .
+          echo "Checking AndroidManifest.xml"
+          cat app/src/main/AndroidManifest.xml
 
       - name: Build APK
         run: gradle assembleDebug

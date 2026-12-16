@@ -14,6 +14,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract Android project
+        run: |
+          unzip -o KAVIAN_SmartComplex_Android_Project.zip -d android_project
+          cp -a android_project/. .
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
